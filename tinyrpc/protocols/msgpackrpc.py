@@ -173,31 +173,6 @@ class MSGPACKRPCRequest(RPCRequest):
         It is eventually called as ``method(*args)``.
         """
 
-    def error_respond(
-        self, error: Union[Exception, str]
-    ) -> Optional["MSGPACKRPCErrorResponse"]:
-        """Create an error response to this request.
-
-        When processing the request produces an error condition this method can be used to
-        create the error response object.
-
-        :param error: Specifies what error occurred.
-        :type error: Exception or str
-        :returns: An error response object that can be serialized and sent to the client.
-        :rtype: ;py:class:`MSGPACKRPCErrorResponse`
-        """
-        if not self.unique_id:
-            return None
-
-        response = MSGPACKRPCErrorResponse()
-        response.unique_id = None if self.one_way else self.unique_id
-
-        code, msg = _get_code_and_message(error)
-
-        response.error = msg
-        response._msgpackrpc_error_code = code
-        return response
-
     def respond(self, result: Any) -> Optional["MSGPACKRPCSuccessResponse"]:
         """Create a response to this request.
 
