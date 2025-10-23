@@ -152,33 +152,23 @@ class JSONRPCServerError(FixedErrorMessageMixin, InvalidRequestError):
     message = ''
 
 
-class JSONRPCError(FixedErrorMessageMixin, RPCError):
-    """Reconstructs (to some extend) the server-side exception.
-
-    The client creates this exception by providing it with the ``error``
-    attribute of the JSON error response object returned by the server.
-
-    :param dict error: This dict contains the error specification:
-
-        * code (int): the numeric error code.
-        * message (str): the error description.
-        * data (any): if present, the data attribute of the error
-    """
-    def __init__(
-            self, error: Union['JSONRPCErrorResponse', Dict[str, Any]]
-    ) -> None:
-        if isinstance(error, JSONRPCErrorResponse):
-            super(JSONRPCError, self).__init__(error.error)
-            self.message = error.error
-            self._jsonrpc_error_code = error._jsonrpc_error_code
-            if hasattr(error, 'data'):
-                self.data = error.data
-        else:
-            super(JSONRPCError, self).__init__(error.message)
-            self.message = error['message']
-            self._jsonrpc_error_code = error['code']
-            if 'data' in error:
-                self.data = error['data']
+def __init__(self, error: Union['JSONRPCErrorResponse', Dict[str, Any]]
+    ) ->None:
+    if isinstance(error, JSONRPCErrorResponse):
+        # Extract from JSONRPCErrorResponse object
+        self.jsonrpc_error_code = error._jsonrpc_error_code
+        self.message = str(error.error)
+        if hasattr(error, 'data'):
+            self.data = error.data
+    else:
+        # Extract from dictionary
+        self.jsonrpc_error_code = error['code']
+        self.message = error['message']
+        if 'data' in error:
+            self.data = error['data']
+    
+    # Call parent constructor with the message
+    super(JSONRPCError, self).__init__(self.message)
 
 
 class JSONRPCSuccessResponse(RPCResponse):
