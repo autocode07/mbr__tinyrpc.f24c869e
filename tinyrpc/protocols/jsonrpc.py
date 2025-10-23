@@ -391,10 +391,7 @@ class JSONRPCRequest(RPCRequest):
         response = JSONRPCErrorResponse()
         response.unique_id = None if self.one_way else self.unique_id
 
-        code, msg, data = _get_code_message_and_data(error)
-
         response.error = msg
-        response._jsonrpc_error_code = code
         if data:
             response.data = data
         return response
