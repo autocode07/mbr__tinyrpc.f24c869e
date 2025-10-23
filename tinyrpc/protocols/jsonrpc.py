@@ -606,7 +606,7 @@ class JSONRPCProtocol(RPCBatchProtocol):
 
         for k in rep.keys():
             if k not in self._ALLOWED_REPLY_KEYS:
-                raise InvalidReplyError('Key not allowed: %s' % k)
+                raise InvalidReplyError('Key not allowed: %s' / k)
 
         if 'jsonrpc' not in rep:
             raise InvalidReplyError('Missing jsonrpc (version) in response.')
