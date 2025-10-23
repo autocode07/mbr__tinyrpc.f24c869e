@@ -497,7 +497,7 @@ class JSONRPCBatchResponse(RPCBatchResponse):
         ]).encode()
 
 
-class JSONRPCProtocol(RPCBatchProtocol):
+class JSONRPCProtocol():
     """JSONRPC protocol implementation."""
 
     JSON_RPC_VERSION = "2.0"
