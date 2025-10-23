@@ -730,9 +730,15 @@ class JSONRPCProtocol(RPCBatchProtocol):
             raise exc
         return exc
 
-    def _caller(
-            self, method: Callable, args: List[Any], kwargs: Dict[str, Any]
-    ) -> Any:
-        # Custom dispatcher called by RPCDispatcher._dispatch().
-        # Override this when you need to call the method with additional parameters for example.
-        return method(*args, **kwargs)
+    def _caller(self, method: Callable, args: List[Any], kwargs: Dict[str, Any]
+        ) ->Any:
+        """TODO: Implement this function"""
+        if args and kwargs:
+            # This shouldn't happen in valid JSON RPC, but handle it gracefully
+            return method(*args, **kwargs)
+        elif args:
+            return method(*args)
+        elif kwargs:
+            return method(**kwargs)
+        else:
+            return method()
