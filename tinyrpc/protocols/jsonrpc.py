@@ -599,11 +599,6 @@ class JSONRPCProtocol(RPCBatchProtocol):
         if isinstance(data, bytes):
             data = data.decode()
 
-        try:
-            rep = json.loads(data)
-        except Exception as e:
-            raise InvalidReplyError(e)
-
         for k in rep.keys():
             if k not in self._ALLOWED_REPLY_KEYS:
                 raise InvalidReplyError('Key not allowed: %s' % k)
